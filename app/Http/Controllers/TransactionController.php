@@ -77,7 +77,6 @@ class TransactionController extends Controller
 
             return view('transaction.index', compact('transactions', 'kurirs', 'stats'));
         } catch (\Throwable $e) {
-            dd($e->getMessage());
             report($e);
             return back()->with('error', 'Gagal memuat data transaksi.');
         }
@@ -253,7 +252,7 @@ class TransactionController extends Controller
 
             return redirect()->route('transactions.index')->with('success', 'Transaction created');
         } catch (\Throwable $e) {
-            dd($e->getMessage());
+            report($e);
             return back()
                 ->withInput()
                 ->with('error', 'Failed to create transaction: ' . $e->getMessage());
@@ -330,7 +329,7 @@ class TransactionController extends Controller
 
             return redirect()->route('transactions.index')->with('success', 'Transaction updated');
         } catch (\Exception $e) {
-            dd($e->getMessage());
+            report($e);
             return back()->withInput()->with('error', 'Failed to update transaction: ' . $e->getMessage());
         }
     }
@@ -355,7 +354,7 @@ class TransactionController extends Controller
 
             return redirect()->route('transactions.index')->with('success', 'Transaction deleted');
         } catch (\Exception $e) {
-            dd($e->getMessage());
+            report($e);
             return redirect()->route('transactions.index')->with('error', 'Failed to delete transaction');
         }
     }

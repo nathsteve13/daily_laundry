@@ -80,7 +80,6 @@ class KurirController extends Controller
             return redirect()->route('kurir.pengantaran.index')->with('success', 'Pengantaran berhasil ditambahkan.');
         } catch (\Throwable $e) {
             DB::rollBack();
-            dd($e->getMessage());
             report($e);
             return back()->withInput()->with('error', 'Gagal menyimpan data.');
         }
@@ -179,7 +178,6 @@ class KurirController extends Controller
 
             return redirect()->route('kurir.pengantaran.index')->with('success', 'Data berhasil dihapus.');
         } catch (\Throwable $e) {
-            dd($e->getMessage());
             report($e);
             return back()->with('error', 'Gagal menghapus data.');
         }
@@ -263,7 +261,6 @@ class KurirController extends Controller
             DB::commit();
             return redirect()->route('kurir.pengambilan.index')->with('success', 'Data berhasil disimpan.');
         } catch (\Throwable $e) {
-            dd($e->getMessage());
             DB::rollBack();
             report($e);
             return back()->with('error', 'Gagal menyimpan data.')->withInput();
@@ -346,7 +343,6 @@ class KurirController extends Controller
             DB::commit();
             return redirect()->route('kurir.pengambilan.index')->with('success', 'Data berhasil diperbarui.');
         } catch (\Throwable $e) {
-            dd($e->getMessage());
             DB::rollBack();
             report($e);
             return back()->with('error', 'Gagal mengupdate data.')->withInput();

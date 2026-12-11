@@ -127,7 +127,7 @@ class OrderController extends Controller
             DB::commit();
             return redirect()->route('order.index')->with('success', 'Transaksi berhasil dibuat.');
         } catch (\Throwable $e) {
-            dd($e->getMessage());
+            report($e);
             DB::rollBack();
             report($e);
             return back()->with('error', 'Gagal menerima pesanan.');
